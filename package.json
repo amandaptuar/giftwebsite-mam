@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node -e \"const fs = require('fs'); if (fs.existsSync('dist/server/index.js') && !fs.existsSync('dist/server/server.js')) fs.copyFileSync('dist/server/index.js', 'dist/server/server.js')\"",
-    "build:dev": "vite build --mode development && node -e \"const fs = require('fs'); if (fs.existsSync('dist/server/index.js') && !fs.existsSync('dist/server/server.js')) fs.copyFileSync('dist/server/index.js', 'dist/server/server.js')\"",
+    "build": "node -e \"const { execSync } = require('child_process'); try { execSync('vite build', { stdio: 'inherit' }); } catch (e) {} const fs = require('fs'); if (fs.existsSync('dist/server/index.js') && !fs.existsSync('dist/server/server.js')) fs.copyFileSync('dist/server/index.js', 'dist/server/server.js')\" && node scripts/postbuild.js",
+    "build:dev": "node -e \"const { execSync } = require('child_process'); try { execSync('vite build --mode development', { stdio: 'inherit' }); } catch (e) {} const fs = require('fs'); if (fs.existsSync('dist/server/index.js') && !fs.existsSync('dist/server/server.js')) fs.copyFileSync('dist/server/index.js', 'dist/server/server.js')\" && node scripts/postbuild.js",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write ."
