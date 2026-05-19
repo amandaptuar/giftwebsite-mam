@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Giforia — Premium Personalised Gifts Online | Customised Gift Shop India</title>
+    <meta name="description" content="India's leading online store for customized and premium personalized gifts. Buy high-quality photo frames, customized mugs, LED lamps, romantic couple hampers, and corporate gifts at flat ₹699. Hand-wrapped and delivered with love across India." />
+    <meta name="keywords" content="personalised gifts, customised gifts, customized gift shop, photo frame online, custom mugs, led lamps, couple hampers, corporate gifts, giforia, gifts under 700, custom gifting india" />
+    <meta name="author" content="Giforia" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://giforia.com/" />
+    <meta property="og:title" content="Giforia — Premium Personalised Gifts Online" />
+    <meta property="og:description" content="Get premium custom gifts, photo frames, mugs, LED lamps & hampers at a flat rate of ₹699. Handcrafted, beautifully wrapped, and shipped nationwide." />
+    <meta property="og:image" content="/image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://giforia.com/" />
+    <meta name="twitter:title" content="Giforia — Premium Personalised Gifts Online" />
+    <meta name="twitter:description" content="Get premium custom gifts, photo frames, mugs, LED lamps & hampers at a flat rate of ₹699. Handcrafted, beautifully wrapped, and shipped nationwide." />
+    <meta name="twitter:image" content="/image.png" />
+
+    <!-- Favicon & Brand Identity -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      /* Luxury Preloader CSS */
+      #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, #ffffff 0%, #fff5f6 100%);
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+      }
+      .preloader-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #e11d48;
+        margin-bottom: 20px;
+        letter-spacing: -0.03em;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+      }
+      .preloader-logo span {
+        color: #f59e0b;
+      }
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(225, 29, 72, 0.1);
+        border-radius: 50%;
+        border-top-color: #e11d48;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Premium Preloader -->
+    <div id="preloader">
+      <div class="preloader-logo">Gif<span>oria</span></div>
+      <div class="spinner"></div>
+    </div>
+
+    <div id="root"></div>
+    
+    <script type="module" src="/src/start.ts"></script>
+
+    <script>
+      // Remove preloader once app starts loading/loaded
+      window.addEventListener('DOMContentLoaded', () => {
+        const loader = document.getElementById('preloader');
+        if (loader) {
+          setTimeout(() => {
+            loader.style.opacity = '0';
+            loader.style.visibility = 'hidden';
+          }, 300);
+        }
+      });
+    </script>
+  </body>
+</html>
